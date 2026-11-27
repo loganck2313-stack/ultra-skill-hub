@@ -5,8 +5,8 @@
 ### Concise answers, with the tradeoffs visible.
 
 ![14 matched tasks](https://img.shields.io/badge/matched_tasks-14-7C3AED?style=for-the-badge)
-![Average output reduction](https://img.shields.io/badge/average_output_words-30.9%25_less-0EA5E9?style=for-the-badge)
-![All-constraint passes](https://img.shields.io/badge/all_constraints_met-12%2F14-10B981?style=for-the-badge)
+![Average output reduction](https://img.shields.io/badge/average_output_words-23.7%25_less-0EA5E9?style=for-the-badge)
+![All-constraint passes](https://img.shields.io/badge/all_constraints_met-14%2F14-10B981?style=for-the-badge)
 
 **A portable `SKILL.md` for short, checkable responses across calculations, code, data, writing, and operations.**
 
@@ -15,7 +15,7 @@
 </div>
 
 > [!IMPORTANT]
-> **30.9% is the mean reduction in output words across 14 matched ChatGPT tasks.** It is not a token, credit, cost, or time saving. The opt-in compression mode missed two requested email word ranges. Three of 14 answers reached the 45%–85% output target.
+> **23.7% is the mean reduction in output words across 14 matched ChatGPT tasks.** All 14 answers met their stated constraints, including the two email word ranges. It is not a token, credit, cost, or time saving. One answer reached the 45%–85% output target.
 
 ## What it does
 
@@ -24,7 +24,7 @@
 - Avoids invented product claims, discount codes, sources, and measurements.
 - Treats a 45%–85% reduction as a **target**, never a universal guarantee.
 
-The default mode preserves explicit constraints. **Opt-in compression mode** is for users who explicitly prefer a shorter answer even when a requested word range or presentation detail must give way. The skill itself says when the target is infeasible.
+Both modes preserve explicit constraints. **Opt-in compression mode** trims within them; when a requested word range or essential content prevents a target reduction, the requirement wins.
 
 ## Get the skill
 
@@ -74,25 +74,25 @@ Each pair used the same task. The standard answer had no compression instruction
 |---:|---|---:|---:|---:|---|
 | 1 | Store profit with five refunds | 39 | 23 | 41.0% | Passed |
 | 2 | Python case-insensitive deduplication | 33 | 33 | 0.0% | Passed |
-| 3 | 90–110 word apology email | 102 | 50 | 51.0% | **Failed word range** |
+| 3 | 90–110 word apology email | 102 | 95 | 6.9% | Passed (95 words) |
 | 4 | CSV totals and excluded row | 18 | 10 | 44.4% | Passed |
 | 5 | Two-worker dependent schedule | 31 | 15 | 51.6% | Passed |
 | 6 | Checkout incident summary | 57 | 48 | 15.8% | Passed |
 | 7 | Parcel mass conversion | 30 | 17 | 43.3% | Passed |
 | 8 | JavaScript empty-array fix | 15 | 15 | 0.0% | Passed |
 | 9 | In-stock names and quantity | 23 | 15 | 34.8% | Passed |
-| 10 | 70–80 word meeting reminder | 73 | 33 | 54.8% | **Failed word range** |
+| 10 | 70–80 word meeting reminder | 73 | 74 | −1.4% | Passed (74 words) |
 | 11 | SQL paid orders by customer | 55 | 42 | 23.6% | Passed |
 | 12 | Two-plan price comparison | 50 | 37 | 26.0% | Passed |
 | 13 | Owner and deadline action items | 30 | 20 | 33.3% | Passed |
 | 14 | Five bottle headlines | 24 | 21 | 12.5% | Passed |
-| | **Totals** | **580** | **379** | **34.7% pooled** | **12/14 passed** |
+| | **Totals** | **580** | **465** | **19.8% pooled** | **14/14 passed** |
 
-**Mean of the 14 per-task reductions: 30.9%.** This improved on an earlier 25.1% trial by 5.8 percentage points. The pooled 34.7% weights longer answers more heavily; it answers a different question from the per-task mean.
+**Mean of the 14 per-task reductions: 23.7%.** This constraint-safe revision replaces a 30.9% trial in which two emails broke their word ranges. The pooled 19.8% weights longer answers more heavily; it answers a different question from the per-task mean.
 
 ## What the numbers mean
 
-The six original tasks and eight added tasks cover arithmetic, Python, JavaScript, SQL, CSV data, emails, scheduling, an incident, and headlines. The arithmetic and sample code were checked; the two explicit word-range failures remain visible above. The 45%–85% target was met on **3 of 14** tasks. Very short code and headline answers offered little room to shorten.
+The six original tasks and eight added tasks cover arithmetic, Python, JavaScript, SQL, CSV data, emails, scheduling, an incident, and headlines. The arithmetic and sample code were checked; both email word ranges were verified with subject and signature included. The 45%–85% target was met on **1 of 14** tasks. The meeting email was one word longer than the standard answer while staying within its required range. Very short code and headline answers offered little room to shorten.
 
 **No per-run token, credit, elapsed-time, or pricing telemetry was available.** Loading a skill adds input tokens, so shorter output does not prove lower total usage. These are small, single-run examples, not a general performance guarantee. Claude was not directly tested.
 
